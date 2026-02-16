@@ -44,7 +44,7 @@ export default function VideoSliderSection() {
   }, []);
 
   return (
-   <section
+  <section
   id="fixtures"
   className="relative w-full overflow-hidden py-9"
 >

@@ -1,8 +1,14 @@
 "use client";
-
+import React from "react";
 import Image from "next/image";
 
 export default function Navbar() {
+    const [showStoreModal, setShowStoreModal] = React.useState(false);
+    const [showMembershipModal, setShowMembershipModal] = React.useState(false);
+    const handleStoreClick = () => setShowStoreModal(true);
+    const handleCloseModal = () => setShowStoreModal(false);
+    const handleMembershipClick = () => setShowMembershipModal(true);
+    const handleCloseMembershipModal = () => setShowMembershipModal(false);
   return (
     <header className="absolute top-0 left-0 w-full z-50">
       
@@ -46,22 +52,42 @@ export default function Navbar() {
          <div className="flex gap-3">
 
   {/* Store Button */}
-  <button className="px-5 py-2 rounded-md text-sm font-semibold 
-    border border-[#F29D11] 
-    text-white bg-transparent 
-    hover:bg-[#F29D11] hover:text-black 
-    transition-all duration-300">
+  <button
+    className="px-5 py-2 rounded-md text-sm font-semibold border border-[#F29D11] text-white bg-transparent hover:bg-[#F29D11] hover:text-black transition-all duration-300"
+    onClick={handleStoreClick}
+  >
     Store
   </button>
 
   {/* Membership Button */}
-  <button className="px-5 py-2 rounded-md text-sm font-semibold 
-    border border-[#F29D11] 
-    text-white bg-transparent 
-    hover:bg-[#F29D11] hover:text-black 
-    transition-all duration-300">
+  <button
+    className="px-5 py-2 rounded-md text-sm font-semibold border border-[#F29D11] text-white bg-transparent hover:bg-[#F29D11] hover:text-black transition-all duration-300"
+    onClick={handleMembershipClick}
+  >
     Memberships
   </button>
+
+  {/* Store Modal */}
+  {showStoreModal && (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
+      <div className="bg-white rounded-lg shadow-lg p-8 relative max-w-md w-full">
+        <button className="absolute top-2 right-2 text-gray-500 hover:text-black" onClick={handleCloseModal}>&times;</button>
+        <h2 className="text-xl font-bold mb-4">Store Coming Soon!</h2>
+        <p className="text-gray-700">Our Stallionz Store will be available soon. Stay tuned for updates!</p>
+      </div>
+    </div>
+  )}
+
+  {/* Membership Modal */}
+  {showMembershipModal && (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-40">
+      <div className="bg-white rounded-lg shadow-lg p-8 relative max-w-md w-full">
+        <button className="absolute top-2 right-2 text-gray-500 hover:text-black" onClick={handleCloseMembershipModal}>&times;</button>
+        <h2 className="text-xl font-bold mb-4">Memberships Coming Soon!</h2>
+        <p className="text-gray-700">Membership options will be available soon. Please check back later!</p>
+      </div>
+    </div>
+  )}
 
 </div>
 
